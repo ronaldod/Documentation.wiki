@@ -84,7 +84,7 @@ To enable PHP 7.4 in Apache2:
 `sudo systemctl restart apache2`
 
 This concludes the installation of a LAMP server on UBUNTU 20.04
-For trouble shooting i refer you to the trouble shooting page with all common problems related to this instruction.
+For trouble shooting i refer to the trouble shooting page with all common problems related to this instruction.
 
 [Under construction]
 TODO adding enable rewrite mod,headers and xsendfile.
