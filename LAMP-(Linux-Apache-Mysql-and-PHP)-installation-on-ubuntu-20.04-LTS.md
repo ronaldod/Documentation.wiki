@@ -7,21 +7,16 @@ Expected result at the end of the installation will be a server with next option
 * Apache 2
 * MySQL 8.0
 * PHP 7.4
-* SSL with [Let's Encrypt](https://letsencrypt.org/)
 
 ### prerequisite:
-* Ubuntu 20.04
-* A User account with sudo access
+* Ubuntu 20.04 LTS installed .
+* An User account with sudo access
 * ssh (preferred) or console
-
-### Optional:
-* FQDN for the SSL certificate.
-* public ip with open port on 80 and 443 (443 if you run ssl).
 
 ### Out of scope:
 * firewall with iptables
 
-## Installation
+## Installation of the LAMP server.
 
 ### 1. Update server and packages.
 Before installation it is good to have the server on the latest version for security and stability. For that you need to update the repository and the software packages.
@@ -31,7 +26,7 @@ Before installation it is good to have the server on the latest version for secu
 `sudo apt upgrade`
 
 ### 2. Installing Apache2
-To install Apache2 including all needed modules for AVideo run the following commands:
+To install Apache2 including all needed modules for AVideo and AVideo-Encoder run the following commands:
 
 #### Commands:
 `sudo apt install -y apache2 libapache2-mod-xsendfile ` 
@@ -41,6 +36,8 @@ After it is installed run the following command to see if it running:
 #### Commands:
 `systemctl status apache2` Is not needed to run under `sudo`
 
+There will be a
+
 To enable that service apache2 will start:
 #### Commands:
 `sudo systemctl enable apache2`
@@ -48,7 +45,7 @@ To enable that service apache2 will start:
 If you type in the public ip address of your server in your browser you will find the "Apache2 Ubuntu default page".
 This means that the Apache web service is up and running. In case you run it local on your local machine type in `localhost`  or `127.0.0.1`.
 
-The root of the html pages can be found at `/var/www/`
+The root of the webpage pages can be found at `/var/www/`
 
 ### 3. Installing MySQL 8.0
 To install MySQL 8.0 you need to install the server and client package with following command:
@@ -85,8 +82,12 @@ Now the Apache2 and MySQL is installed PHP 7.4 with the needed modules these can
 To enable PHP 7.4 in Apache2:
 
 #### Commands:
-`sudo a2enmod php7.2`
+`sudo a2enmod php7.4`
 `sudo systemctl restart apache2`
+
+This concludes the installation of a LAMP server on UBUNTU 20.04
+For trouble shooting i refer you to the trouble shooting page with all common problems related to this instruction.
+[Under construction]
 
 
 
