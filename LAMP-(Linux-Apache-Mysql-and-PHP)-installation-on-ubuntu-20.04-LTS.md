@@ -34,11 +34,9 @@ To install Apache2 including all needed modules for AVideo and AVideo-Encoder ru
 After it is installed run the following command to see if it running:
 
 #### Commands:
-`systemctl status apache2` Is not needed to run under `sudo`
+`systemctl status apache2`
 
-There will be a
-
-To enable that service apache2 will start:
+To enable that service apache2 will start after a reboot:
 #### Commands:
 `sudo systemctl enable apache2`
 
@@ -87,8 +85,9 @@ To enable PHP 7.4 in Apache2:
 
 This concludes the installation of a LAMP server on UBUNTU 20.04
 For trouble shooting i refer you to the trouble shooting page with all common problems related to this instruction.
-[Under construction]
 
+[Under construction]
+TODO adding enable rewrite mod,headers and xsendfile.
 
 
 
