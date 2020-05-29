@@ -43,7 +43,7 @@ To enable that service apache2 will start after a reboot:
 If you type in the public ip address of your server in your browser you will find the "Apache2 Ubuntu default page".
 This means that the Apache web service is up and running. In case you run it local on your local machine type in `localhost`  or `127.0.0.1`.
 
-The root of the webpage pages can be found at `/var/www/`
+The root of the webpage pages can be found at `/var/www/html`
 
 ### 3. Installing MySQL 8.0
 To install MySQL 8.0 you need to install the server and client package with following command:
