@@ -1,9 +1,11 @@
 In this section is shown how to install a LAMP server on Ubuntu 20.04 for hosting AVideo and the video encoder.
 For Live streaming we need [NGINX](https://nginx.org). This will be covered later in an other tutorial.
 
+We could also just give you a huge one-liner to install everything but to avoid confusion and understanding what part is connected to what package and for easier troubleshooting the manual is made a little longer.
+
 Expected result at the end of the installation will be a server with next options installed:
 * Apache 2
-* MySQL
+* MySQL 8.0
 * PHP 7.4
 * SSL with [Let's Encrypt](https://letsencrypt.org/)
 
@@ -48,5 +50,19 @@ This means that the Apache web service is up and running. In case you run it loc
 
 The root of the html pages can be found at `/var/www/`
 
+### 3. Installing MySQL 8.0
+To install MySQL 8.0 you need to install the server and client package with following command:
+
+> #### Commands:
+> `sudo apt install mysql-server mysql-client`
+
+To check if the msyql server service is running:
+
+> #### Commands:
+> 'systemctl status mysql'
+
+To be sure that mysql service is running after reboot:
+> #### Commands:
+> 'sudo systemctl enable mysql'
 
 
