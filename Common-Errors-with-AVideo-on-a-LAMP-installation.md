@@ -1,8 +1,8 @@
 ## Introduction
 
-There are common problems or issues if steps are missed when following the installation guide. Or known problems when you run AVideo in a managed environment like Cpanel or Plesk. To keep it simple for maintaince we only post problems and errors related to our installation guides for AVideo, AVideo-Encoder and AVideo Live Streamer.
+There are common problems or issues if steps are missed when following the installation guide. To keep it simple for maintenance we only post problems and errors related to our installation guides for AVideo, AVideo-Encoder and AVideo Live Streamer.
 
-### Ubuntu 20.04 LxMP (Linux webserver PHP)
+### Ubuntu 20.04 LxMP (Linux web-server PHP)
 Common errors:
 
 #### Permission denied in `/var/www/xxxx`
@@ -16,17 +16,3 @@ Solution 2:
 If you had this problem when generating the site map you need to set the rights of the sitemap.xml to 777 <br>
 1-  `chmod 777 sitemap.xml`
 
-
-
-
-
-
-
-### Ubuntu 20.04 LAMP (Linux Apache PHP)
-
-### Ubuntu 20.04 LEMP (Linux Engine-X PHP)
-
-### Plesk
-
-
-### CPanel
