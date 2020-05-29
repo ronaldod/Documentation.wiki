@@ -8,12 +8,12 @@ Expected result at the end of the installation will be a server with next option
 * MySQL 8.0
 * PHP 7.4
 
-### prerequisite:
+#### prerequisite:
 * Ubuntu 20.04 LTS installed .
 * An User account with sudo access
 * ssh (preferred) or console
 
-### Out of scope:
+#### Out of scope:
 * firewall with iptables
 
 ## Installation of the LAMP server.
