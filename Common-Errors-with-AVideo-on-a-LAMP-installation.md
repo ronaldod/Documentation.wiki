@@ -1,6 +1,6 @@
 ## Introduction
 
-There are common problems or issues if steps are missed when following the installation guide. Or known problems when you run AVideo in a managed environment like Cpanel or Plesk.
+There are common problems or issues if steps are missed when following the installation guide. Or known problems when you run AVideo in a managed environment like Cpanel or Plesk. To keep it simple for maintaince we only post problems and errors related to our installation guides for AVideo, AVideo-Encoder and AVideo Live Streamer.
 
 ### Ubuntu 20.04 LxMP (Linux webserver PHP)
 Common errors:
