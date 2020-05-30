@@ -5,8 +5,8 @@ This instruction will explain how to install a vanilla installation of AVideo in
 ### Requirements
 * Ubuntu 20.04 LTS installation
 * MySQL
-* Apache
-* PHP
+* Apache2 
+* PHP 7.4
 * ssh (preferred) or console access
 * user account with sudo access
 * Domain name
@@ -14,9 +14,87 @@ This instruction will explain how to install a vanilla installation of AVideo in
 
 If you still need to install the LAMP part on your server it is recommended to follow the instructions as described in [here](https://github.com/ronaldod/Documentation/wiki/LAMP-(Linux-Apache-Mysql-and-PHP)-installation-on-ubuntu-20.04-LTS) as this is the base for installing the AVideo components.
 
+### Expected result
+A video server that will be reachable on the  URL `"https://video.domain.com"` and the optional encoder is reachable  on the URL `"https://video.domain.com/upload"`. You can also skip the step for the encoder and use one of the free encoders from [AVideo.com](https://www.avideo.com).<br>
+For the SSL encryption we are using [Let's Encrypt](https://letsencrypt.org/). This is a free SSL certificate system.
+
 ### Variables
-Replace in the instructions `video.domain.com` with your own domain name you reserved for this installation.
-We assume that your website root directory is `/var/www/html/`. If it is different replace it with your own path.
+Replace in the instructions `"video.domain.com"` with your own domain name you planned for this installation.
+This document assumes that your website root directory is `"/var/www/avideo/"`. If it is different replace it with your own path.
+
+### Commands
+The commands should be ran in the SSH connection to your server or ran in the console after you logged in.
+For this you can use [Putty](https://www.chiark.greenend.org.uk/~sgtatham/putty/latest.html) or any other terminal program with SSH support.
+
+### Part 1 Installing needed packages on the servers
+AVideo need some extra packages to run properly.
+
+1. **ffmpeg for encoding video files and making sprites.**
+
+#### Command:
+`sudo apt install ffmpeg`
+<br>
+<br>
+
+2. **Youtube-DL is needed for downloading video files from many different sources like of course YouTube, Facebook and many more.**
+
+As it needs Python3 to run we also install the package for python.
+
+#### Commands:
+`sudo apt install python3-pip`
+`sudo -H pip3 install youtube-dl`
+<br>
+
+As websites are changing on regular basis this tool need to be updated daily. For that you need to install a crontab entry. 
+
+#### Command:
+`sudo crontab -e`
+
+And add at the end of the crontab the next line:<br>
+`@daily sudo -H pip3 install --upgrade youtube-dl > /dev/null`
+<br>
+
+3. **libimage-exiftool-perl for handling multi-media files.**
+
+#### command:
+`sudo apt install libimage-exiftool-perl`
+<br>
+<br>
+
+
+### Part 2 Installing AVideo  and the encoder (optional) on the server.
+
+The source for the AVideo server will be the git on github `https://github.com/WWBN/AVideo.git` and for the encoder will be `https://github.com/WWBN/AVideo-Encoder.git`. At the moment this will install a "latest/DEV" version. That means that this version is edited daily and can have development issues. In the short future this will be changed to an LTS (Long Time Service) release that is stable and should have no known issues.
+ 
+The website will be installed in the `/var/www/avideo` directory. 
+
+Going first to the directory and clean the directory.
+#### Commands:
+`cd /var/www/`
+
+With Git create a clone from the git repository. If you want an other directory you need the change the `avideo` in the command to a different name.
+
+#### Command:
+`sudo git clone https://github.com/WWBN/AVideo.git avideo`
+
+If you do not want to install also the Encoder you can skip the next commands.
+#### Commands:
+`cd avideo`
+`sudo git clone https://github.com/WWBN/AVideo-Encoder.git upload`
+`cd..`
+
+The files for the AVideo framework are now copied to the server but they are installed under root. The Apache webserver is using www-data to access the files. To make it work correct the ownership needs to set correctly. And one file needs to get full write permission to work correctly
+
+Commands:
+`sudo chown www-data:www-data /var/www/avideo/ -R`<br>
+`sudo chmod 777 /var/www/avideo/sitemap.xml`
+
+
+
+
+
+
+
 
 
 
