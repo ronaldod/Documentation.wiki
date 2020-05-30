@@ -72,7 +72,7 @@ Going first to the directory and clean the directory.
 #### Commands:
 `cd /var/www/`
 
-With Git create a clone from the git repository. If you want an other directory you need the change the `avideo` in the command to a different name.
+With Git create a clone from the git repository. If you want an other directory to have the files installed you need the change the `avideo` in the command to a different name.
 
 #### Command:
 `sudo git clone https://github.com/WWBN/AVideo.git avideo`
