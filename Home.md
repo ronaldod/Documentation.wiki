@@ -3,7 +3,7 @@
 ### The wiki is divided in the following parts:
 
 * What is AVideo
-* Choose your deployment type
+* Choose your deployment purpose
 * Installation of the various parts
 * Trouble shooting installation issues
 * Paid Plugins
@@ -13,10 +13,11 @@
 
 ## What is AVideo
 
-## Choose your deployment type
+## Choose your deployment purpose:
 
-lab or proof of concept (docker)
-
+Lab or proof of concept (docker)<br>
+Production<br>
+Live streaming
 
 ## Installation of the various parts
 [Installing LAMP service on UBUNTU 20.04 LTS](https://github.com/ronaldod/Documentation/wiki/LAMP-(Linux-Apache-Mysql-and-PHP)-installation-on-ubuntu-20.04-LTS)
