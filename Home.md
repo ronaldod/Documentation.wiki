@@ -23,6 +23,7 @@ Live streaming
 [Installing LAMP service on UBUNTU 20.04 LTS](https://github.com/ronaldod/Documentation/wiki/LAMP-(Linux-Apache-Mysql-and-PHP)-installation-on-ubuntu-20.04-LTS)
 
 ## Trouble shooting installation issues
+[Common Errors with AVideo on a LAMP installation](https://github.com/ronaldod/Documentation/wiki/Common-Errors-with-AVideo-on-a-LAMP-installation)
 ## Paid Plugins
 ## Public Plugins
 ## Firewalls
