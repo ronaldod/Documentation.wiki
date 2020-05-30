@@ -4,6 +4,8 @@ List with most used abbreviations and names in AVideo.
 
 ### Apache
 
+### API
+
 ### GIT
 
 ### LAMP
@@ -11,6 +13,8 @@ List with most used abbreviations and names in AVideo.
 ### LEMP
 
 ### LTS
+
+### NGINX / Engine-X
 
 ### POC
 
