@@ -10,6 +10,7 @@
 * Public Plugins
 * Firewalls
 * Complete logging with loki and grafana
+* What means all those abbreviations ?
 
 ## What is AVideo
 
@@ -29,5 +30,8 @@ Live streaming
 ## Firewalls
 ## Complete logging with loki and grafana
 
+## What means all those abbreviations ?
+
+The are many abbreviations used in this framework and made a page in the wiki to explain them.
 
 
