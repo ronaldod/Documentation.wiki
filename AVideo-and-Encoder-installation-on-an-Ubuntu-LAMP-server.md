@@ -62,7 +62,7 @@ And add at the end of the crontab the next line:<br>
 <br>
 
 
-### Part 2 Installing AVideo  and the encoder (optional) on the server.
+### Part 2 Installing AVideo  and the encoder (optional) files on the server.
 
 The source for the AVideo server will be the git on github `https://github.com/WWBN/AVideo.git` and for the encoder will be `https://github.com/WWBN/AVideo-Encoder.git`. At the moment this will install a "latest/DEV" version. That means that this version is edited daily and can have development issues. In the short future this will be changed to an LTS (Long Time Service) release that is stable and should have no known issues.
  
@@ -77,19 +77,37 @@ With Git create a clone from the git repository. If you want an other directory 
 #### Command:
 `sudo git clone https://github.com/WWBN/AVideo.git avideo`
 
-If you do not want to install also the Encoder you can skip the next commands.
+If you do not want to install the Encoder you can skip the next commands.
 #### Commands:
-`cd avideo`
-`sudo git clone https://github.com/WWBN/AVideo-Encoder.git upload`
-`cd..`
+`cd avideo`<br>
+`sudo git clone https://github.com/WWBN/AVideo-Encoder.git upload`<br>
+`cd..`<br>
 
-The files for the AVideo framework are now copied to the server but they are installed under root. The Apache webserver is using www-data to access the files. To make it work correct the ownership needs to set correctly. And one file needs to get full write permission to work correctly
+The files for the AVideo framework are now copied to the server but they are installed under root. The Apache webserver is using www-data to access the files. To make it work correct the ownership needs to be corrected to www-data. And one file needs to get full write permission to work correctly.
 
 #### Commands:<br>
 `sudo chown www-data:www-data /var/www/avideo/ -R`<br>
-`sudo chmod 777 /var/www/avideo/sitemap.xml`
+`sudo chmod 777 /var/www/avideo/sitemap.xml`<br>
 
 
+### Part 3 Preparing the database.
+The AVideo and the AVideo encoder needs a database for storing information. Both have a separate database with a separated user. It is also possible to have one user for both. For security reasons it is better to have 2 separated users.
+
+Connect to your database
+#### command:
+`sudo mysql`
+
+If prompted type in your root password that set for your mysql server.
+
+Create a database for AVideo. The command is naming it `avideo` but you can give it an other name if you want.
+#### Command:
+`create database **avideo**`
+
+A user needs to be created and a password will be set. Replace `password` with a password of your choosing. You are also allowed to change `avideouser` to a name of your liking.
+#### Command:
+`create user avideouser@localhost identified by 'password';`
+
+This new user need to have access to the previous created database.
 
 
 
