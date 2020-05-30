@@ -85,7 +85,7 @@ If you do not want to install also the Encoder you can skip the next commands.
 
 The files for the AVideo framework are now copied to the server but they are installed under root. The Apache webserver is using www-data to access the files. To make it work correct the ownership needs to set correctly. And one file needs to get full write permission to work correctly
 
-Commands:
+#### Commands:<br>
 `sudo chown www-data:www-data /var/www/avideo/ -R`<br>
 `sudo chmod 777 /var/www/avideo/sitemap.xml`
 
