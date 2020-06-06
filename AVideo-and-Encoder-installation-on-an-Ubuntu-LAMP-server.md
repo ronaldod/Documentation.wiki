@@ -41,7 +41,7 @@ AVideo need some extra packages to run properly.
 As it needs Python3 to run we also install the package for python.
 
 #### Commands:
-`sudo apt install -y python3-pip`
+`sudo apt install -y python3-pip`<br>
 `sudo -H pip3 install youtube-dl`
 <br>
 
@@ -124,15 +124,15 @@ Save this and use the following commands to activate the new config file and dis
 In the php.ini file are some settings that needs to be changed allow that the video can be uploaded and converted.
 the following lines in the `/etc/php/7.4/apache2/php.ini` need to be edited:
 
-`post_max_size = 8M`<br>
-`upload_max_filesize = 2M<br>
+`post_max_size = 8M` <br>
+`upload_max_filesize = 2M`<br>
 `max_execution_time = 30`<br>
 `memory_limit = 128M`
 
 And changed to:
 
 `post_max_size = 1024M`<br>
-`upload_max_filesize = 1024M<br>
+`upload_max_filesize = 1024M`<br>
 `max_execution_time = 7200`<br>
 `memory_limit = 512M`
 
@@ -166,7 +166,7 @@ Create a database for AVideo. The command is naming it `avideo` but you can give
 
 A user needs to be created and a password will be set. Replace `password` with a password of your choosing. You are also allowed to change `avideouser` to a name of your liking.
 #### Command:
-`create user avideouser@localhost identified by 'password';`
+`create user avideouser@localhost identified by 'password';`<br>
 `grant all privileges on avideo.* to avideouser@localhost;`
 
 This new user need to have access to the previous created avideo database.
@@ -179,7 +179,7 @@ Create a database for the encoder. The command is naming it `encoder` but you ca
 
 A user needs to be created and a password will be set. Replace `password` with a password of your choosing. You are also allowed to change `encoderuser` to a name of your liking and give it access to the database.
 #### Commands:
-`create user encoderuser@localhost identified by 'password';`
+`create user encoderuser@localhost identified by 'password';`<br>
 `grant all privileges on encoder.* to encoderuser@localhost;`
 
 This new user need to have access to the previous created encoder database.
@@ -249,7 +249,10 @@ You can delete the directory with command:
 
 Press `Go to the main Page`. Sign in.
 
-If you could login your installation is ready.
+If you could login in to the encoder the installation is ready.
+
+# Congrats AVideo is installed.
+
 For more information look in the [AVIDEO WIKI](https://github.com/WWBN/AVideo/wiki).
 If you have find any errors first look at the installation manuals to check if you did not forget any option. If still are any issues go to the issues part on github and do a search if other had the same problem.
 If not you can open an issue. But please check the manual first.
