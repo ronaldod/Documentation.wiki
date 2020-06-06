@@ -32,7 +32,7 @@ AVideo need some extra packages to run properly.
 1. **ffmpeg for encoding video files and making sprites.**
 
 #### Command:
-`sudo apt install ffmpeg`
+`sudo apt install -y ffmpeg`
 <br>
 <br>
 
@@ -41,7 +41,7 @@ AVideo need some extra packages to run properly.
 As it needs Python3 to run we also install the package for python.
 
 #### Commands:
-`sudo apt install python3-pip`
+`sudo apt install -y python3-pip`
 `sudo -H pip3 install youtube-dl`
 <br>
 
@@ -50,14 +50,18 @@ As websites are changing on regular basis this tool need to be updated daily. Fo
 #### Command:
 `sudo crontab -e`
 
+Select option 1 for nano or another if you like to go hardcore.
+
 And add at the end of the crontab the next line:<br>
 `@daily sudo -H pip3 install --upgrade youtube-dl > /dev/null`
 <br>
+If you used NANO press Ctrl+x for exit and saving the file.
+
 
 3. **libimage-exiftool-perl for handling multi-media files.**
 
 #### command:
-`sudo apt install libimage-exiftool-perl`
+`sudo apt install -y libimage-exiftool-perl`
 <br>
 <br>
 
@@ -68,7 +72,7 @@ The source for the AVideo server will be the git on github `https://github.com/W
  
 The website will be installed in the `/var/www/avideo` directory. 
 
-Going first to the directory and clean the directory.
+Going first to the root directory of the webserver
 #### Commands:
 `cd /var/www/`
 
@@ -81,13 +85,21 @@ If you do not want to install the Encoder you can skip the next commands.
 #### Commands:
 `cd avideo`<br>
 `sudo git clone https://github.com/WWBN/AVideo-Encoder.git upload`<br>
-`cd..`<br>
+`cd ..`<br>
 
-The files for the AVideo framework are now copied to the server but they are installed under root. The Apache webserver is using www-data to access the files. To make it work correct the ownership needs to be corrected to www-data. And one file needs to get full write permission to work correctly.
+The files for the AVideo framework are now copied to the server but they are installed under root. The Apache web-server is using www-data to access the files. To make it work correct the ownership needs to be corrected to www-data. And one file needs to get full write permission to work correctly.
 
 #### Commands:<br>
 `sudo chown www-data:www-data /var/www/avideo/ -R`<br>
 `sudo chmod 777 /var/www/avideo/sitemap.xml`<br>
+
+The avideo framework needs some extra settings in Apache to work like the rewrite, headers and  module.
+
+#### Commands:<br>
+`sudo a2enmod rewrite`
+`sudo a2enmod headers`
+`sudo systemctl restart apache2`
+
 
 
 ### Part 3 Preparing the database.
@@ -101,13 +113,40 @@ If prompted type in your root password that set for your mysql server.
 
 Create a database for AVideo. The command is naming it `avideo` but you can give it an other name if you want.
 #### Command:
-`create database **avideo**`
+`create database avideo;`
 
 A user needs to be created and a password will be set. Replace `password` with a password of your choosing. You are also allowed to change `avideouser` to a name of your liking.
 #### Command:
 `create user avideouser@localhost identified by 'password';`
 
-This new user need to have access to the previous created database.
+This new user need to have access to the previous created avideo database.
+
+If you did not wanted to install the Encoder you can skip the next step:
+
+Create a database for the encoder. The command is naming it `encoder` but you can give it an other name if you want.
+#### Command:
+`create database encoder;`
+
+A user needs to be created and a password will be set. Replace `password` with a password of your choosing. You are also allowed to change `encoderuser` to a name of your liking.
+#### Command:
+`create user encoderuser@localhost identified by 'password';`
+
+This new user need to have access to the previous created encoder database.
+
+You can leave the mysql command by typing `exit`
+
+### part 4 SSL
+
+SSL will be installed using [Let's Encrypt](https://letsencrypt.org/). This is a free and trused SSL certificate. It only works if the server is reacheble from the internet on the FQDN you choosed for this server. To generate this you need to install certbot from Let's Encrypt and install the certificate in Apache.
+Replace in the commands `youremail@domain.com` with the e-mail address you want to recieve notification on if the renawel of the certificate goes wrong.
+And Replace `yourdomain` with the domain of your AVideo installation.
+
+#### Commands:
+`sudo apt install -y python3-certbot-apache`
+`certbot --apache --agree-tos --redirect --hsts --staple-ocsp --email youremail@domain.com -d yourdomain --noninteractiv`e
+
+
+
 
 
 
