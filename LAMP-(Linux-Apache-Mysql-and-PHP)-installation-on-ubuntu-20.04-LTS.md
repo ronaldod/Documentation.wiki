@@ -23,7 +23,7 @@ Before installation it is good to have the server on the latest version for secu
 
 #### Commands:
 `sudo apt update` <br>
-`sudo apt upgrade`
+`sudo apt -y upgrade`
 
 ### 2. Installing Apache2
 To install Apache2 including all needed modules for AVideo and AVideo-Encoder run the following commands:
@@ -52,7 +52,7 @@ The root of the webpage pages can be found at `/var/www/html`
 To install MySQL 8.0 you need to install the server and client package with following command:
 
 ##### Commands:
-`sudo apt install mysql-server mysql-client`
+`sudo apt install -y mysql-server mysql-client`
 
 
 To check if the msyql server service is running:
@@ -73,24 +73,32 @@ Standard there are still many "insecure" settings active in the standard MySQL i
 `sudo mysql_secure_installation`
 
 
-First it will ask you MySQL root password. You can press `enter` as this password is not yet defined. Press `y` or `Enter` to confirm you want to set the root password. And set your MySQL password.
-The following questions you just can press `Enter` as all questions have their preferred answers set.
+First it will ask you for password complexity. If you press `Y` you can choose your settings. If you choose any other key you are allowed to set any password you like.
+[MySQL Documentation](https://dev.mysql.com/doc/refman/8.0/en/validate-password-options-variables.html) about this option.
+After this you can set your root password for the MySQL service.
+Set your desired MySQL password.
+It will ask to continue with this password. Press `Y` for Yes to continue or any other key to set another password.
+
+The following questions you answer with `Y` as these settings will harden your installation. 
+* Remove anonymous users?
+* Disallow root login remotely?
+* Remove test database and access to it?
+* Reload privilege tables now?
+
+MySQL installation part is finished. Do not forget to remember the MySQL root password.
 
 ### 3. Installing PHP 7.4
 Now the Apache2 and MySQL is installed PHP 7.4 with the needed modules these can be installed with the following command:
 
 ##### Commands:
-`sudo apt install php php-fpm php-mysql php-common php-cli php-json php-opcache php-readline php-curl php-zip php-gd`
+`sudo apt install -y php php-mysql php-common php-cli php-json php-opcache php-readline php-curl php-zip php-gd`
 
 ###### You could skip some packages but if you only install the encoder. But for now install all the packages.
 
-
-To enable PHP 7.4 in Apache2:
-
-##### Commands:
-`sudo a2enmod php7.4`<br>
-`sudo systemctl restart apache2`
-
+To test if it working you could temporarily make an `info.php` file in the /var/www/html
+With the following line: `<?php phpinfo(); ?>`
+If you open the this file in the browser it should show you an info page about php.
+Do not to forget to **delete** this file as it will show internal information for hackers.
 
 This concludes the installation of a LAMP server on UBUNTU 20.04
 For trouble shooting i refer to the trouble shooting page with all common problems related to this instruction.
